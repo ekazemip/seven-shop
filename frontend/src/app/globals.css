@@ -31,6 +31,17 @@
   --info-soft: 225 239 249;
   --icon-accent: 232 163 23;
   --glass: 255 255 255 / 0.62;
+  --il-frame: #e3f2ea;
+  --il-frame-line: #b9dcc9;
+  --il-glow: 0.22;
+  --il-body: #ffffff;
+  --il-body-line: #c3d1c7;
+  --il-body2: #f6f8f4;
+  --il-line: #c3d1c7;
+  --il-floor: #b9dcc9;
+  --il-ring: #c3d1c7;
+  --il-dark: #3f5449;
+  --il-strip: #eef3ec;
 }
 
 @theme inline {
@@ -84,22 +95,22 @@
   --text-display--line-height: 76px;
   --text-display--font-weight: 700;
   --text-heading-1: 32px;
-  --text-heading-1--line-height: 	1.5;
+  --text-heading-1--line-height: 1.5;
   --text-heading-1--font-weight: 700;
   --text-heading-2: 24px;
-  --text-heading-2--line-height: 	1.5;
+  --text-heading-2--line-height: 1.5;
   --text-heading-2--font-weight: 700;
   --text-heading-3: 18px;
-  --text-heading-3--line-height: 	1.5;
+  --text-heading-3--line-height: 1.5;
   --text-heading-3--font-weight: 700;
   --text-body-lg: 18px;
   --text-body-lg--line-height: 32px;
   --text-body-lg--font-weight: 400;
   --text-body-sm: 14px;
-  --text-body-sm--line-height:1.8;
+  --text-body-sm--line-height: 1.8;
   --text-body-sm--font-weight: 400;
   --text-button: 15px;
-  --text-button--line-height:24px;
+  --text-button--line-height: 24px;
   --text-button--font-weight: 500;
   --text-caption: 12px;
   --text-caption--line-height: 20px;
@@ -138,6 +149,17 @@
   --danger-soft: 44 22 21;
   --info-soft: 17 34 46;
   --icon-accent: 255 200 87;
+  --il-frame: #12261d;
+  --il-frame-line: #1f4d38;
+  --il-glow: 0.16;
+  --il-body: #fff6e5;
+  --il-body-line: #fff6e5;
+  --il-body2: #e4ebe6;
+  --il-line: #d5cdbb;
+  --il-floor: #2b3a33;
+  --il-ring: #0d1411;
+  --il-dark: #223029;
+  --il-strip: #e4dcc9;
 }
 body {
   background: rgb(var(--bg));
@@ -150,16 +172,12 @@ body {
   -webkit-backdrop-filter: blur(22px) saturate(160%);
   backdrop-filter: blur(22px) saturate(160%);
   border: 1px solid rgb(var(--text) / 0.08);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.9),
-    0 8px 32px rgb(0 0 0 / 0.08);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 8px 32px rgb(0 0 0 / 0.08);
 }
 .dark .glass {
   background: rgb(20 29 25 / 0.58);
   border-color: rgb(255 255 255 / 0.1);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.16),
-    0 8px 32px rgb(0 0 0 / 0.35);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 8px 32px rgb(0 0 0 / 0.35);
 }
 .glass-strong {
   background: rgb(255 255 255 / 0.84);
@@ -195,4 +213,61 @@ body {
 }
 .dark .theme-icon-sun {
   display: block;
+}
+.hero-emphasis {
+  display: inline;
+  background-image: linear-gradient(rgb(var(--accent)), rgb(var(--accent)));
+  background-size: 100% 0.2em;
+  background-position: left 85%;
+  background-repeat: no-repeat;
+}
+.dark .hero-emphasis {
+  color: rgb(var(--accent));
+  background-image: none;
+}
+.il-body {
+  fill: var(--il-body);
+  stroke: var(--il-body-line);
+  stroke-width: 2;
+}
+.il-frame {
+  fill: var(--il-frame);
+  stroke: var(--il-frame-line);
+  stroke-width: 2;
+}
+
+.il-glow {
+  fill: #1f8a5b;
+  opacity: var(--il-glow);
+}
+
+.il-body2 {
+  fill: var(--il-body2);
+  stroke: var(--il-body-line);
+  stroke-width: 2;
+}
+
+.il-line {
+  stroke: var(--il-line);
+  stroke-width: 4;
+  fill: none;
+}
+
+.il-floor {
+  fill: var(--il-floor);
+}
+.il-strip {
+  fill: var(--il-strip);
+}
+.il-dark {
+  fill: var(--il-dark);
+}
+.il-ring {
+  stroke: var(--il-ring);
+}
+.hero-glow {
+  background: radial-gradient(closest-side, rgb(31 138 91 / 0.22), transparent);
+}
+.dark .hero-glow {
+  background: radial-gradient(closest-side, rgb(31 138 91 / 0.38), transparent);
 }

@@ -31,7 +31,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       dir="rtl"
       suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col lg:pb-0 pb-24">
+      <body className="min-h-full min-w-full flex flex-col lg:pb-0 pb-24">
         <AppThemeProvider>
           <SiteHeader></SiteHeader>
           {children}

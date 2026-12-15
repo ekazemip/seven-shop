@@ -9,6 +9,7 @@ export default function Input({
   name,
   hideLabel = false,
   endAdornment,
+  type = 'text'
 }: {
   id: string;
   label: string;
@@ -18,6 +19,7 @@ export default function Input({
   name?: string;
   hideLabel?: boolean;
   endAdornment?: ReactNode;
+  type?: string
 }) {
   const borderClasses = error
     ? 'border-danger'
@@ -29,6 +31,7 @@ export default function Input({
       </label>
       <div className="relative w-full min-w-0">
         <input
+          type={type}
           aria-invalid={Boolean(error)}
           id={id}
           className={`text-text text-body bg-raised border w-full min-w-0 ${borderClasses} min-h-12 px-4 py-2 rounded-md 

@@ -1,16 +1,35 @@
-export default function Home() {
+import Hero from '@/components/home/hero';
+import { getHomeData } from '@/lib/api/home';
+import HomeBanners from '@/components/home/home-banners';
+import HomeCategouries from '@/components/home/home-categouries';
+import HomeDiscountedProducts from '@/components/home/home-discounted-products';
+import HomeFeaturedProducts from '@/components/home/home-featured-products';
+
+export default async function Home() {
+  const homeData = await getHomeData();
   return (
     <div className="flex flex-col flex-1 items-center justify-center bg-bg font-sans ">
-      <main className="flex flex-1 w-full max-w-full flex-col items-center justify-between py-32 px-16 bg-surface  sm:items-start">
-        <div className="bg-soft text-link">
-          <h1>ضمانت اصالت کالا</h1>
-        </div>
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-text ">
-            سون کالا
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-muted ">آسایش، در انتخاب‌های شما</p>
-        </div>
+      <main className="w-full max-w-[1200px] mx-auto px-4 py-8 lg:py-16">
+        <Hero></Hero>
+        <br />
+        <br />
+        <br />
+        <br />
+        <hr className="text-[#2b3a33]" />
+        <br />
+        <br />
+        <HomeBanners banners={homeData.banners}></HomeBanners>
+        <br />
+        <hr className="text-[#2b3a33]" />
+        <br />
+        <HomeCategouries categories={homeData.categories}></HomeCategouries>
+        <br />
+        <hr className="text-[#2b3a33]" />
+        <br />
+        <HomeDiscountedProducts products={homeData.discounted_products}></HomeDiscountedProducts>
+        <br />
+        <br />
+        <HomeFeaturedProducts groups={homeData.featured_by_brand}></HomeFeaturedProducts>
       </main>
     </div>
   );

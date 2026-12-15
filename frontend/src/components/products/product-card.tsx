@@ -17,13 +17,13 @@ export default function ProductCard({
   reviewCount,
 }: {
   title: string;
-  category: string;
+  category?: string;
   imageSrc?: string;
   price: number;
   originalPrice?: number;
   inStock: boolean;
-  rating: number;
-  reviewCount: number;
+  rating?: number;
+  reviewCount?: number;
 }) {
   return (
     <article className="flex flex-col overflow-hidden rounded-lg border border-border bg-surface h-full">
@@ -47,25 +47,29 @@ export default function ProductCard({
         </div>
         <div>
           {imageSrc ? (
-          <Image
-            className="object-contain"
-            src={imageSrc}
-            alt={title}
-            width={144}
-            height={144}
-          ></Image>
-          ):( <SvgFridgeIcon width={144} height={144} />)}
+            <Image
+              className="object-contain"
+              src={imageSrc}
+              alt={title}
+              width={144}
+              height={144}
+            ></Image>
+          ) : (
+            <SvgFridgeIcon width={144} height={144} />
+          )}
         </div>
       </div>
       <div className="flex flex-col gap-3 p-4">
-        <p className="text-muted text-caption">{category}</p>
+        {category ? <p className="text-muted text-caption">{category}</p> : null}
         <h3 className="text-button text-text min-h-12">{title}</h3>
-        <div className="flex items-center gap-1 text-caption">
-          <StarIcon></StarIcon>
-          <span>
-            {rating.toLocaleString('fa-IR')} ({reviewCount.toLocaleString('fa-IR')} نظر)
-          </span>
-        </div>
+        {rating && reviewCount ? (
+          <div className="flex items-center gap-1 text-caption">
+            <StarIcon></StarIcon>
+            <span>
+              {rating?.toLocaleString('fa-IR')} ({reviewCount?.toLocaleString('fa-IR')} نظر)
+            </span>
+          </div>
+        ) : null}
         <div className="flex flex-wrap items-baseline gap-2">
           <span className={`${inStock ? 'text-text' : 'text-muted'} text-price`}>
             {price.toLocaleString('fa-IR')} تومان
