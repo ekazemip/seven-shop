@@ -4,6 +4,7 @@ import ProductCard from './product-card';
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { isProductPage } from '@/lib/api/product-guards';
 import Button from '../ui/button';
+import Loader from '../loader';
 export type ProductListProps = {
   initialPage: ProductPage;
   slug: string;
@@ -72,11 +73,11 @@ export default function ProductList({ initialPage, slug }: ProductListProps) {
     };
   }, [isLoading,hasNextPage,error,loadNextPage]);
   return (
-    <>
+    <div>
       {products.length === 0 ? (
         <p>محصولی در این دسته وجود ندارد</p>
       ) : (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 p-5">
           {products.map((product) => {
             const price = product.display_price === null ? null : Number(product.display_price);
             const safePrice =
@@ -101,6 +102,8 @@ export default function ProductList({ initialPage, slug }: ProductListProps) {
         </Button>
       )}
       <div className="h-1" ref={loadMoreRef}></div>
-    </>
+      {isLoading&&(<Loader/>)}
+    </div>
+    
   );
 }

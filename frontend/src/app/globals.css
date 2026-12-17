@@ -1,5 +1,5 @@
 @import 'tailwindcss';
-
+@custom-variant dark (&:where(.dark,.dark *));
 :root {
   --bg: 246 248 244;
   --surface: 255 255 255;

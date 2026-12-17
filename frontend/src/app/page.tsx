@@ -9,7 +9,7 @@ export default async function Home() {
   const homeData = await getHomeData();
   return (
     <div className="flex flex-col flex-1 items-center justify-center bg-bg font-sans ">
-      <main className="w-full max-w-[1200px] mx-auto px-4 py-8 lg:py-16">
+      <main className="mx-auto w-full max-w-7xl px-4 py-8">
         <Hero></Hero>
         <br />
         <br />
