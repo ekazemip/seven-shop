@@ -19,7 +19,7 @@ export default function ProductCard({
   title: string;
   category?: string;
   imageSrc?: string;
-  price: number;
+  price: number | null;
   originalPrice?: number;
   inStock: boolean;
   rating?: number;
@@ -29,7 +29,7 @@ export default function ProductCard({
     <article className="flex flex-col overflow-hidden rounded-lg border border-border bg-surface h-full">
       <div className="relative flex aspect-square items-center justify-center bg-raised p-6">
         <div className="absolute top-3 right-3">
-          {originalPrice !== undefined && originalPrice > price && (
+          {price !== null && originalPrice !== undefined && originalPrice > price &&  (
             <Badge>
               {Math.round(((originalPrice - price) / originalPrice) * 100).toLocaleString('fa-IR')}٪
               تخفیف
@@ -71,10 +71,16 @@ export default function ProductCard({
           </div>
         ) : null}
         <div className="flex flex-wrap items-baseline gap-2">
-          <span className={`${inStock ? 'text-text' : 'text-muted'} text-price`}>
-            {price.toLocaleString('fa-IR')} تومان
-          </span>
-          {originalPrice !== undefined && originalPrice > price && (
+          {price === null ? (
+            <span className={`${inStock ? 'text-text' : 'text-muted'} text-price`}>
+              برای استعلام قیمت تماس بگیرید.
+            </span>
+          ) : (
+            <span className={`${inStock ? 'text-text' : 'text-muted'} text-price`}>
+              {price.toLocaleString('fa-IR')} تومان
+            </span>
+          )}
+          {price !== null && originalPrice !== undefined && originalPrice > price && (
             <del className="text-caption text-muted">{originalPrice.toLocaleString('fa-IR')}</del>
           )}
         </div>

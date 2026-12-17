@@ -15,7 +15,7 @@ export default function HomeCategouries({ categories }: { categories: HomeCatego
             return (
               <LinkButton
                 variant="secondary"
-                href={'products/'}
+                href={`/products/${category.slug}`}
                 key={category.slug}
                 className="group flex flex-col h-[130px] bg-surface px-3 py-5 text-center transition hover:border-line-strong hover:bg-surface-raised"
               >

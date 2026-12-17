@@ -1,3 +1,5 @@
+import { HomeProduct } from "@/types/home";
+
 export type ApiSuccess<T> = {
   data: T;
   message: string | null;
@@ -17,4 +19,11 @@ export type TokenPair={
 
 export type RefreshData={
   access:string;
+}
+
+export type ProductPage={
+  count:number;
+  next:string|null;
+  previous:string|null;
+  results:HomeProduct[];
 }

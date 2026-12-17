@@ -44,6 +44,12 @@ class ProductListView(ListAPIView):
         )
     )
 
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        category = self.request.query_params.get('category')
+        if category:
+            queryset = queryset.filter(category__slug= category)
+        return queryset
 
 class BrandViewSet(ReadOnlyModelViewSet):
     queryset = Brand.objects.filter(is_active=True).order_by("id")
