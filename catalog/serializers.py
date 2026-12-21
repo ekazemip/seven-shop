@@ -1,7 +1,4 @@
-from typing import ReadOnly
-
-from rest_framework.fields import SerializerMethodField
-from .models import ProductImage
+from .models import AttributeDefinition, ProductImage
 from rest_framework import serializers
 from .models import Product, ProductVariant, VariantValue, Brand, Category
 
@@ -117,3 +114,20 @@ class ProductDetailSerializer(serializers.ModelSerializer):
             "specifications",
             "variants",
         ]
+
+
+class AttributeFilterSerializer(serializers.ModelSerializer):
+    values = serializers.SerializerMethodField()
+
+    def get_values(self, obj):
+        attribute_values = list(
+            obj.values.filter(product__is_active=True)
+            .values_list("value", flat=True)
+            .order_by("value")
+            .distinct()
+        )
+        return attribute_values
+
+    class Meta:
+        model = AttributeDefinition
+        fields = ["id", "title", "values"]

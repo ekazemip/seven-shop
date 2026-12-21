@@ -8,12 +8,14 @@ from .models import (
     ProductImage,
     ProductAttributeValue,
     VariantValue,
+    AttributeDefinition,
 )
 from .serializers import (
     BrandSerializer,
     CategorySerializer,
     ProductListSerializer,
     ProductDetailSerializer,
+    AttributeFilterSerializer,
 )
 from rest_framework.viewsets import ReadOnlyModelViewSet
 from common.responses import success_helper
@@ -192,3 +194,16 @@ class ProductDetailView(RetrieveAPIView):
     def retrieve(self, request, *args, **kwargs):
         response = super().retrieve(request, *args, **kwargs)
         return success_helper(data=response.data, status_code=response.status_code)
+
+
+class AttributeFilterListView(ListAPIView):
+    serializer_class = AttributeFilterSerializer
+    permission_classes = [AllowAny]
+
+    def get_queryset(self):
+        category = self.request.query_params.get("category")
+        if not category:
+            raise ValidationError("دسته بندی الزامی است.")
+        return AttributeDefinition.objects.filter(
+            category__slug=category, category__is_active=True
+        ).order_by("id")
