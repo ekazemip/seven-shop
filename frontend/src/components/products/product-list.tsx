@@ -1,5 +1,5 @@
 'use client';
-import type { ProductPage } from '@/lib/api/types';
+import type { ProductPage, ProductFilters } from '@/lib/api/types';
 import ProductCard from './product-card';
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { isProductPage } from '@/lib/api/product-guards';
@@ -8,9 +8,10 @@ import Loader from '../loader';
 export type ProductListProps = {
   initialPage: ProductPage;
   slug: string;
+  filters: ProductFilters;
 };
 
-export default function ProductList({ initialPage, slug }: ProductListProps) {
+export default function ProductList({ initialPage, slug, filters }: ProductListProps) {
   const [products, setProducts] = useState(initialPage.results);
   const [currentPage, setCurrentPage] = useState(1);
   const [hasNextPage, setHasNextPage] = useState(initialPage.next !== null);
@@ -21,9 +22,29 @@ export default function ProductList({ initialPage, slug }: ProductListProps) {
   const loadNextPage = useCallback(async () => {
     const nextPage = currentPage + 1;
     const query = new URLSearchParams({ category: slug, page: String(nextPage) });
+    if (filters?.brand) {
+      query.set('brand', filters.brand);
+    }
+    if (filters?.ordering) {
+      query.set('ordering', filters.ordering);
+    }
+    if (filters?.in_stock === 'true') {
+      query.set('in_stock', filters.in_stock);
+    }
+    if (filters?.min_price) {
+      query.set('min_price', filters.min_price);
+    }
+    if (filters?.max_price) {
+      query.set('max_price', filters.max_price);
+    }
+    if (filters?.attribute_id && filters?.attribute_value) {
+      query.set('attribute_id', filters.attribute_id);
+      query.set('attribute_value', filters.attribute_value);
+    }
     if (isRequestingRef.current) {
       return;
     }
+
     isRequestingRef.current = true;
     setIsLoading(true);
     setError(null);
@@ -51,7 +72,7 @@ export default function ProductList({ initialPage, slug }: ProductListProps) {
       setIsLoading(false);
       isRequestingRef.current = false;
     }
-  }, [currentPage,slug]);
+  }, [currentPage, slug, filters]);
   useEffect(() => {
     const currentRef = loadMoreRef.current;
     if (currentRef === null) {
@@ -71,7 +92,7 @@ export default function ProductList({ initialPage, slug }: ProductListProps) {
     return () => {
       observer.disconnect();
     };
-  }, [isLoading,hasNextPage,error,loadNextPage]);
+  }, [isLoading, hasNextPage, error, loadNextPage]);
   return (
     <div>
       {products.length === 0 ? (
@@ -102,8 +123,7 @@ export default function ProductList({ initialPage, slug }: ProductListProps) {
         </Button>
       )}
       <div className="h-1" ref={loadMoreRef}></div>
-      {isLoading&&(<Loader/>)}
+      {isLoading && <Loader />}
     </div>
-    
   );
 }

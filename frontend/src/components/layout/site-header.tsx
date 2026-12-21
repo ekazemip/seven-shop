@@ -89,7 +89,12 @@ export default function SiteHeader() {
               placeholder="نام محصول یا برند"
               hideLabel={true}
               endAdornment={
-                <Button className='size-11 min-h-0! p-0! rounded-full! shrink-0' variant='ghost' type="submit" aria-label="جست‌وجو">
+                <Button
+                  className="size-11 min-h-0! p-0! rounded-full! shrink-0"
+                  variant="ghost"
+                  type="submit"
+                  aria-label="جست‌وجو"
+                >
                   <SearchIcon></SearchIcon>
                 </Button>
               }
@@ -100,7 +105,7 @@ export default function SiteHeader() {
             {favouriteButt}
             {cartButt}
             <Link
-              className="inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-md bg-primary px-4 text-button text-on-primary 
+              className="inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-md bg-primary px-4 text-button text-on-primary
             focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link hover:bg-primary-hover"
               href={'/login'}
             >

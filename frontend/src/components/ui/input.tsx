@@ -1,3 +1,4 @@
+'use client';
 import type { ReactNode } from 'react';
 
 export default function Input({
@@ -9,7 +10,10 @@ export default function Input({
   name,
   hideLabel = false,
   endAdornment,
-  type = 'text'
+  type = 'text',
+  value,
+  onChange,
+  min,
 }: {
   id: string;
   label: string;
@@ -19,7 +23,10 @@ export default function Input({
   name?: string;
   hideLabel?: boolean;
   endAdornment?: ReactNode;
-  type?: string
+  type?: string;
+  value?: string;
+  onChange?: (value: string) => void;
+  min?: number;
 }) {
   const borderClasses = error
     ? 'border-danger'
@@ -34,8 +41,8 @@ export default function Input({
           type={type}
           aria-invalid={Boolean(error)}
           id={id}
-          className={`text-text text-body bg-raised border w-full min-w-0 ${borderClasses} min-h-12 px-4 py-2 rounded-md 
-          disabled:bg-surface disabled:text-disabled disabled:border-border placeholder:text-muted disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 
+          className={`text-text text-body bg-raised border w-full min-w-0 ${borderClasses} min-h-12 px-4 py-2 rounded-md
+          disabled:bg-surface disabled:text-disabled disabled:border-border placeholder:text-muted disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2
           ${error ? 'focus-visible:outline-danger' : 'focus-visible:outline-link'}
           ${endAdornment ? 'pe-16' : ''}
           `}
@@ -43,6 +50,11 @@ export default function Input({
           placeholder={placeholder}
           aria-describedby={error ? `${id}-error` : undefined}
           name={name}
+          value={value}
+          min={min}
+          onChange={(event) => {
+            onChange?.(event.currentTarget.value);
+          }}
         />
 
         {endAdornment && (
