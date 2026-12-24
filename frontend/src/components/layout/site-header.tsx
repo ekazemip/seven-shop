@@ -1,13 +1,12 @@
 import ThemeToggle from '../theme-toggle';
-import Button from '../ui/button';
 import Link from 'next/link';
-import Input from '../ui/input';
 import MenuToggle from './mobile-menu';
 import Image from 'next/image';
 import WishlistIcon from '@/components/icons/wishlist-icon';
-import SearchIcon from '@/components/icons/search-icon';
 import ProfileIcon from '@/components/icons/profile-icon';
 import CartIcon from '@/components/icons/cart-icon';
+import SearchForm from './search-form';
+
 export default function SiteHeader() {
   const favouriteButt = (
     <Link
@@ -75,31 +74,9 @@ export default function SiteHeader() {
               </Link>
             </nav>
           </div>
-          <form
-            action="/products"
-            method="get"
-            className="flex min-w-0 flex-1 items-center gap-2 "
-            role="search"
-            aria-label="جست‌وجوی محصولات"
-          >
-            <Input
-              id="desktop-search"
-              name="q"
-              label="جستجو"
-              placeholder="نام محصول یا برند"
-              hideLabel={true}
-              endAdornment={
-                <Button
-                  className="size-11 min-h-0! p-0! rounded-full! shrink-0"
-                  variant="ghost"
-                  type="submit"
-                  aria-label="جست‌وجو"
-                >
-                  <SearchIcon></SearchIcon>
-                </Button>
-              }
-            />
-          </form>
+          <div className="min-w-0 flex-1">
+            <SearchForm id="desktop-search"></SearchForm>
+          </div>
           <div className="flex items-center gap-2 shrink-0 ">
             <ThemeToggle></ThemeToggle>
             {favouriteButt}
@@ -127,6 +104,9 @@ export default function SiteHeader() {
             {profileButt}
             <ThemeToggle></ThemeToggle>
           </div>
+        </div>
+        <div className="mt-3 lg:hidden">
+          <SearchForm id="mobile-search"></SearchForm>
         </div>
       </div>
     </header>

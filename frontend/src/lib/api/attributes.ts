@@ -1,4 +1,5 @@
-import { isAttributePage } from './attribute-guards';
+import { isAttributeFilter } from './attribute-guards';
+import { isPaginatedResponse } from './pagination-guards';
 import { apiRequest } from './server';
 import { AttributeFilter } from './types';
 
@@ -11,7 +12,7 @@ export async function getAttributePage({
 }) {
   const query = new URLSearchParams({ category: category, page: String(page) });
   const response = await apiRequest({ path: `/api/catalog/attributes/?${query}` });
-  if (!isAttributePage(response.data)) {
+  if (!isPaginatedResponse(response.data, isAttributeFilter)) {
     throw new Error('ساختار اطلاعات ویژگی‌ها معتبر نیست.');
   }
   return response.data;

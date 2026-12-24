@@ -1,7 +1,8 @@
-import { isHomeBrand } from './home-guards';
-import { BrandPage } from './types';
-
-export function isBrandPage(value: unknown): value is BrandPage {
+import type { PaginatedResponse } from './types';
+export function isPaginatedResponse<T>(
+  value: unknown,
+  isItem: (item: unknown) => item is T
+): value is PaginatedResponse<T> {
   if (typeof value !== 'object' || value === null) {
     return false;
   }
@@ -14,7 +15,7 @@ export function isBrandPage(value: unknown): value is BrandPage {
   if (!('previous' in value) || (typeof value.previous !== 'string' && value.previous !== null)) {
     return false;
   }
-  if (!('results' in value) || !Array.isArray(value.results) || !value.results.every(isHomeBrand)) {
+  if (!('results' in value) || !Array.isArray(value.results) || !value.results.every(isItem)) {
     return false;
   }
   return true;

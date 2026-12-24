@@ -2,12 +2,14 @@
 import type { ProductPage, ProductFilters } from '@/lib/api/types';
 import ProductCard from './product-card';
 import { useState, useRef, useEffect, useCallback } from 'react';
-import { isProductPage } from '@/lib/api/product-guards';
 import Button from '../ui/button';
 import Loader from '../loader';
+import { isPaginatedResponse } from '@/lib/api/pagination-guards';
+import { isHomeProduct } from '@/lib/api/home-guards';
+
 export type ProductListProps = {
   initialPage: ProductPage;
-  slug: string;
+  slug?: string;
   filters: ProductFilters;
 };
 
@@ -21,12 +23,18 @@ export default function ProductList({ initialPage, slug, filters }: ProductListP
   const isRequestingRef = useRef(false);
   const loadNextPage = useCallback(async () => {
     const nextPage = currentPage + 1;
-    const query = new URLSearchParams({ category: slug, page: String(nextPage) });
+    const query = new URLSearchParams({ page: String(nextPage) });
+    if (slug) {
+      query.set('category', slug);
+    }
     if (filters?.brand) {
       query.set('brand', filters.brand);
     }
     if (filters?.ordering) {
       query.set('ordering', filters.ordering);
+    }
+    if (filters.search) {
+      query.set('search', filters.search);
     }
     if (filters?.in_stock === 'true') {
       query.set('in_stock', filters.in_stock);
@@ -58,7 +66,7 @@ export default function ProductList({ initialPage, slug, filters }: ProductListP
         !(typeof body === 'object') ||
         body === null ||
         !('data' in body) ||
-        !isProductPage(body.data)
+        !isPaginatedResponse(body.data, isHomeProduct)
       ) {
         throw new Error('ساختار اطلاعات محصولات معتبر نیست!');
       }
@@ -96,7 +104,7 @@ export default function ProductList({ initialPage, slug, filters }: ProductListP
   return (
     <div>
       {products.length === 0 ? (
-        <p>محصولی در این دسته وجود ندارد</p>
+        <p>محصولی برای نمایش پیدا نشد</p>
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 p-5">
           {products.map((product) => {

@@ -2,11 +2,10 @@ import SvgChevronLeftIcon from '../icons/chevron-left-icon';
 import SvgDeliveryIcon from '../icons/delivery-icon';
 import SvgDiscountIcon from '../icons/discount-icon';
 import SvgPaymentIcon from '../icons/payment-icon';
-import SvgSearchIcon from '../icons/search-icon';
 import SvgWarrantyIcon from '../icons/warranty-icon';
-import Input from '../ui/input';
 import LinkButton from '../ui/link-button';
 import HeroIllustration from './hero-illustration';
+
 export default function Hero() {
   return (
     <section className="grid grid-cols-1 gap-8 items-center lg:grid-cols-2">
@@ -15,16 +14,6 @@ export default function Hero() {
           <SvgDiscountIcon className="w-[16px] h-[16px] stroke-emerald-700"></SvgDiscountIcon>
           جشنواره پاییزه لوازم خانگی
         </span>
-        <form action="/products" method="get" className="w-full lg:hidden">
-          <SvgSearchIcon className=""></SvgSearchIcon>
-          <Input
-            label="جست‌وجوی کالا"
-            id="hero-search"
-            name="q"
-            hideLabel={true}
-            placeholder="جستجوی یخچال، لباسشویی"
-          ></Input>
-        </form>
         <h1 className="text-[32px] lg:text-[58px] font-extrabold leading-[1.4] text-text">
           <span className="block">لوازم خانگی مطمئن</span>
           <span className="block">برای خانه ای </span>
@@ -94,7 +83,7 @@ export default function Hero() {
           aria-hidden="true"
         ></div>
         <div
-          className="absolute right-2 top-4 z-20 grid h-24 w-24 place-items-center 
+          className="absolute right-2 top-4 z-20 grid h-24 w-24 place-items-center
         rounded-full bg-accent/80 border border-accent text-on-accent text-center shadow-xl sm:right-0 sm:h-28 sm:w-28"
         >
           <span className="block text-xs">تا </span>
