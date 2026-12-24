@@ -88,7 +88,7 @@ class HomeView(APIView):
                     "brand": product.brand,
                     "products": [],
                 }
-            if len (featured_groups[product.brand_id]["products"]) < 10:
+            if len(featured_groups[product.brand_id]["products"]) < 10:
                 featured_groups[brand_id]["products"].append(product)
         featured_data = []
         for group in featured_groups.values():
@@ -122,6 +122,6 @@ class HomeView(APIView):
                 "faqs": faq_serializer.data,
                 "categories": category_serializer.data,
                 "discounted_products": discounted_serializer.data,
-                "featured_by_brand":featured_data
+                "featured_by_brand": featured_data,
             }
         )
