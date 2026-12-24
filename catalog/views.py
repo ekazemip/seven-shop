@@ -59,7 +59,15 @@ class ProductListView(ListAPIView):
         in_stock = self.request.query_params.get("in_stock")
         if in_stock == "true":
             queryset = queryset.filter(is_in_stock=True)
-
+        search = self.request.query_params.get("search")
+        if search:
+            search = search.strip()
+            if search != "":
+                queryset = queryset.filter(
+                    Q(name__icontains=search)
+                    | Q(brand__title__icontains=search)
+                    | Q(category__title__icontains=search)
+                )
         min_price = self.request.query_params.get("min_price")
         min_price_value = None
         max_price_value = None
